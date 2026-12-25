@@ -470,3 +470,20 @@ header{background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(165%
 }
 /* deploy-trigger: 3d-icon-fix */
 /* deploy-trigger: production-turnstile-sync */
+
+/* === Modern Glossy Service Cards & Number Badges === */
+.service-grid{gap:24px}
+.service-card{border-radius:20px;padding:30px 28px;background:linear-gradient(180deg,#fff 0%,#f7fbff 100%);border:1px solid rgba(8,100,187,.15);box-shadow:0 12px 30px rgba(16,35,63,.06);position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,border-color .28s ease}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0864bb,#5da6ee);opacity:.85}
+.service-card:hover{transform:translateY(-6px);border-color:#0864bb;box-shadow:0 22px 46px rgba(8,100,187,.16);background:#fff}
+.service-card .number{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:linear-gradient(145deg,#e8f2fe 0%,#d1e6fc 100%);color:#0864bb;font:800 1.15rem/1 Manrope,sans-serif;font-style:normal;letter-spacing:-.02em;margin-bottom:24px;box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(8,100,187,.12)}
+.service-card.featured{background:linear-gradient(145deg,#071c36 0%,#0864bb 100%);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 48px rgba(8,100,187,.28)}
+.service-card.featured::before{background:linear-gradient(90deg,#8bc6ff,#fff);height:4px;opacity:.65}
+.service-card.featured:hover{background:linear-gradient(145deg,#051529 0%,#0757a3 100%);box-shadow:0 26px 56px rgba(8,100,187,.36)}
+.service-card.featured .number{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+.service-card.featured p{color:#dcebfb}
+.service-card.featured .text-link{color:#fff;border-color:rgba(255,255,255,.55)}
+
+/* === Bolder, darker hero headline: "Your land. Your vision." === */
+.client-hero-copy h1{color:#051120!important;font-weight:900!important;letter-spacing:-.048em!important;line-height:1.01!important}
+.client-hero-copy h1 em{font-weight:800!important;background:linear-gradient(90deg,#054a91,#0b76e0,#054a91)!important;background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:leaf-shimmer 5s linear infinite}
