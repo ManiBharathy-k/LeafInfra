@@ -1,14 +1,14 @@
 """Verified company profile content extracted from the Leaf Infra PDF deck."""
 
 CLIENTS = [
-    ("Narayana Group of Educational Institutions", "Institutional · Schools"),
-    ("Aacini Group of Schools", "Institutional · Schools"),
-    ("South East Developers", "Residential Developer"),
-    ("VGN Project Estates Pvt Ltd", "External Infrastructure"),
-    ("Raj Residency", "Residential & Infrastructure"),
-    ("Selvaraj & Co", "Residential & Civil Works"),
-    ("TVH", "Residential Infrastructure"),
-    ("Annai Builders", "Residential Developer"),
+    ("Narayana Group of Educational Institutions", "Institutional · Schools", "/assets/clients/narayana.png"),
+    ("Aacini Group of Schools", "Institutional · Schools", "/assets/clients/aacini.png"),
+    ("South East Developers", "Residential Developer", "/assets/clients/south-east.png"),
+    ("VGN Project Estates Pvt Ltd", "External Infrastructure", "/assets/clients/vgn.png"),
+    ("Raj Residency", "Residential & Infrastructure", ""),
+    ("Selvaraj & Co", "Residential & Civil Works", ""),
+    ("TVH", "Residential Infrastructure", ""),
+    ("Annai Builders", "Residential Developer", ""),
 ]
 
 STRENGTHS = [
@@ -194,8 +194,10 @@ def other_notable_projects_section(section_id="other-notable-projects"):
 
 def clients_section(compact=False, section_id="our-clients"):
     cards = "".join(
-        f'<div class="client-badge"><strong>{name}</strong><span>{sector}</span></div>'
-        for name, sector in CLIENTS
+        f'<div class="client-badge{" has-logo" if logo else ""}">'
+        + (f'<img class="client-logo" src="{logo}" alt="{name} logo" loading="lazy">' if logo else "")
+        + f'<div class="client-badge-text"><strong>{name}</strong><span>{sector}</span></div></div>'
+        for name, sector, logo in CLIENTS
     )
     heading = (
         '<div class="section-head"><div><span class="eyebrow">Our clients</span>'
