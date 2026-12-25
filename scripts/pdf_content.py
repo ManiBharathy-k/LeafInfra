@@ -320,8 +320,9 @@ def _render_locked_table(title, subtitle, headers, rows, visible_count=3):
         )
     return (
         f'<div class="table-block"><h3>{title} <span class="table-sub">{subtitle}</span></h3>'
+        f'<div class="table-card">'
         f'<div class="table-scroll"><table class="projects-table"><thead><tr>{th}</tr></thead>'
-        f'<tbody>{vis}</tbody></table>{lock_block}</div></div>'
+        f'<tbody>{vis}</tbody></table></div>{lock_block}</div></div>'
     )
 
 

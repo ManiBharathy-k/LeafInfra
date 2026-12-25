@@ -338,3 +338,63 @@ summary{font-size:1.08rem}
   .client-hero-copy,.client-hero-visual,.page-hero .wrap,.lock-card,.lock-badge{animation:none!important}
   .btn:hover,.client-badge:hover,.why-card:hover,.cap-card:hover,.gallery-item:hover,.client-project:hover{transform:none}
 }
+
+/* === Glossy Modern UI Upgrade (same blue/white/charcoal theme) === */
+header{background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border-bottom:1px solid rgba(8,100,187,.12);box-shadow:0 4px 24px rgba(16,35,63,.05)}
+
+/* Glossy rounded buttons */
+.btn{position:relative;overflow:hidden;border-radius:999px;background:linear-gradient(180deg,#1a82e8 0%,#0864bb 58%,#064e95 100%);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 8px 22px rgba(8,100,187,.26);transition:transform .24s cubic-bezier(.22,.61,.36,1),box-shadow .24s ease,filter .24s ease}
+.btn::before{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 30px rgba(8,100,187,.34);filter:brightness(1.04)}
+.btn:hover::before{left:140%}
+.btn.light,.btn.white{background:linear-gradient(180deg,#fff 0%,#f0f6fd 100%);color:#0864bb;border:1px solid #b6d2ef;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(16,35,63,.07)}
+.btn.light:hover,.btn.white:hover{background:linear-gradient(180deg,#fff 0%,#e4f0fc 100%);border-color:#0864bb}
+
+/* Bigger hero primary CTA: "Discuss my project" */
+.client-actions .btn{padding:19px 38px;font-size:1.1rem;font-weight:700;gap:14px;letter-spacing:-.01em}
+.client-secondary{border-radius:999px;padding:12px 22px;border:1px solid #c3d8ee;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);transition:border-color .22s,background .22s,transform .22s}
+.client-secondary:hover{border-color:#0864bb;background:#edf5ff;transform:translateY(-2px)}
+
+/* Modern rounded glossy cards & surfaces */
+.client-hero{background:radial-gradient(circle at 85% 20%,rgba(8,100,187,.09),transparent 45%),radial-gradient(circle at 12% 85%,rgba(26,130,232,.07),transparent 42%),linear-gradient(180deg,#f6faff 0%,#fff 100%)}
+.client-hero-visual figure{border-radius:20px;box-shadow:0 24px 55px rgba(16,35,63,.16),0 0 0 1px rgba(8,100,187,.1)}
+.client-badge,.why-card,.gallery-item,.service-card,.vision-box,.lead-form,.case-single-photo figure,.notable-grid figure,.case-scroll figure,.min-scope-banner,.social-btn,.case-jump a,.filter{border-radius:16px}
+.client-badge,.why-card,.gallery-item,.vision-box,.lead-form,.case-single-photo figure,.notable-grid figure{box-shadow:0 10px 30px rgba(16,35,63,.06);border-color:rgba(8,100,187,.14)}
+.cap-card{border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.social-btn,.case-jump a,.filter{border-radius:999px}
+.field input,.field select,.field textarea{border-radius:12px}
+.lock-card{border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 52px rgba(16,35,63,.16),inset 0 1px 0 #fff}
+.mobile-bar{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(8,100,187,.14);box-shadow:0 -8px 24px rgba(16,35,63,.08)}
+.mobile-bar .btn{border-radius:999px;font-size:.88rem;padding:13px 16px}
+
+/* Table card wrapper — keeps lock overlay full-width & centered on mobile */
+.table-card{border:1px solid rgba(8,100,187,.16);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(16,35,63,.07)}
+.table-card .table-scroll{border:0;border-radius:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-card .locked-table-wrap{width:100%;max-width:100%;min-height:245px;position:relative;overflow:hidden;border-top:1px dashed #b8d0ea;background:#f4f9ff}
+.table-card .locked-table-blur{width:100%;overflow:hidden;filter:blur(7px);-webkit-filter:blur(7px);opacity:.62;pointer-events:none;user-select:none}
+.table-card .locked-table-blur .projects-table{width:100%;min-width:0}
+.table-card .table-lock-overlay{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:linear-gradient(180deg,rgba(244,249,255,.45) 0%,rgba(229,240,252,.82) 100%)}
+.table-card .lock-card{max-width:360px;width:100%;box-sizing:border-box;margin:0 auto}
+
+/* Bigger, crisper text on mobile phones */
+@media(max-width:600px){
+  body{font-size:17px;line-height:1.65}
+  .client-hero-copy .eyebrow,.eyebrow{font-size:.82rem;letter-spacing:.12em}
+  .client-hero-copy h1{font-size:clamp(2.85rem,11.5vw,3.5rem)!important;line-height:1.02;letter-spacing:-.04em}
+  .client-hero-copy>p{font-size:17px!important;line-height:1.68}
+  .client-hero-copy .client-fit{font-size:.9rem}
+  .client-actions{gap:14px;flex-direction:column;align-items:stretch}
+  .client-actions .btn{width:100%;padding:17px 26px;font-size:1.08rem}
+  .client-secondary{text-align:center;font-size:1rem;padding:13px 20px}
+  .page-hero h1{font-size:clamp(2.35rem,9.5vw,2.9rem)!important;line-height:1.08}
+  .page-hero p,.section-head p,.feature p,.cap-card p,.why-card p,.case-copy p,.case-highlights{font-size:1.04rem}
+  h2{font-size:clamp(1.95rem,7.8vw,2.45rem)}
+  .table-card .locked-table-wrap{min-height:260px}
+  .table-card .lock-card{padding:20px 18px;max-width:calc(100% - 8px)}
+  .table-card .lock-card h4{font-size:1.15rem}
+  .table-card .lock-card p{font-size:.95rem}
+  .table-card .lock-card .btn{width:100%;font-size:.95rem;padding:13px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn::before{display:none}
+}
