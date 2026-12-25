@@ -289,29 +289,64 @@ def gallery_section(section_id="gallery"):
     )
 
 
-def previous_projects_table(section_id="previous-projects"):
-    b_rows = "".join(
-        f"<tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td><td>{r[5]}</td><td>{r[6]}</td><td>{r[7]}</td><td><strong>{r[8]}</strong></td></tr>"
-        for r in BUILDING_PROJECTS
+LOCK_ICON = '<svg class="lock-svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/></svg>'
+
+
+def _render_locked_table(title, subtitle, headers, rows, visible_count=3):
+    th = "".join(f"<th>{h}</th>" for h in headers)
+    vis = "".join(
+        "<tr>" + "".join(f"<td><strong>{c}</strong></td>" if i == len(r) - 1 else f"<td>{c}</td>" for i, c in enumerate(r)) + "</tr>"
+        for r in rows[:visible_count]
     )
-    i_rows = "".join(
-        f"<tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td><td>{r[5]}</td><td><strong>{r[6]}</strong></td></tr>"
-        for r in INFRA_PROJECTS
+    hid = "".join(
+        "<tr>" + "".join(f"<td><strong>{c}</strong></td>" if i == len(r) - 1 else f"<td>{c}</td>" for i, c in enumerate(r)) + "</tr>"
+        for r in rows[visible_count:]
+    )
+    remaining = len(rows) - visible_count
+    lock_block = ""
+    if remaining > 0:
+        lock_block = (
+            f'<div class="locked-table-wrap">'
+            f'<div class="locked-table-blur" aria-hidden="true">'
+            f'<table class="projects-table"><tbody>{hid}</tbody></table>'
+            f'</div>'
+            f'<div class="table-lock-overlay">'
+            f'<div class="lock-card">'
+            f'<span class="lock-badge">{LOCK_ICON}</span>'
+            f'<h4>Fill the form to show more</h4>'
+            f'<p>{remaining} more project{"s" if remaining != 1 else ""} available after enquiry.</p>'
+            f'<a class="btn" href="/contact">Fill the form <span aria-hidden="true">↗</span></a>'
+            f'</div></div></div>'
+        )
+    return (
+        f'<div class="table-block"><h3>{title} <span class="table-sub">{subtitle}</span></h3>'
+        f'<div class="table-scroll"><table class="projects-table"><thead><tr>{th}</tr></thead>'
+        f'<tbody>{vis}</tbody></table>{lock_block}</div></div>'
+    )
+
+
+def previous_projects_table(section_id="previous-projects"):
+    b_table = _render_locked_table(
+        "Building projects",
+        "9 entries · 135,855 sq. ft. · ₹23.48 Cr",
+        ["#", "Type", "Client", "Location", "Year", "Config", "Total sq. ft.", "Rate / sq. ft.", "Total value"],
+        BUILDING_PROJECTS,
+        visible_count=3,
+    )
+    i_table = _render_locked_table(
+        "Infrastructure &amp; external development",
+        "7 entries · ₹6.58 Cr",
+        ["#", "Type", "Client", "Location", "Year", "Scope / description", "Total value"],
+        INFRA_PROJECTS,
+        visible_count=3,
     )
     return (
         f'<section class="section" id="{section_id}"><div class="wrap">'
         '<div class="section-head"><div><span class="eyebrow">Previous projects list</span>'
         '<h2>Selected track record<br>across 2012–2026.</h2></div>'
-        '<p>Selected building and infrastructure projects delivered by Leaf Infra (formerly SS Constructions). Combined listed value: <strong>₹30.06 Cr</strong>.</p></div>'
-        '<div class="table-block"><h3>Building projects <span class="table-sub">9 entries · 135,855 sq. ft. · ₹23.48 Cr</span></h3>'
-        '<div class="table-scroll"><table class="projects-table"><thead><tr>'
-        '<th>#</th><th>Type</th><th>Client</th><th>Location</th><th>Year</th><th>Config</th><th>Total sq. ft.</th><th>Rate / sq. ft.</th><th>Total value</th>'
-        f'</tr></thead><tbody>{b_rows}</tbody></table></div></div>'
-        '<div class="table-block"><h3>Infrastructure &amp; external development <span class="table-sub">7 entries · ₹6.58 Cr</span></h3>'
-        '<div class="table-scroll"><table class="projects-table"><thead><tr>'
-        '<th>#</th><th>Type</th><th>Client</th><th>Location</th><th>Year</th><th>Scope / description</th><th>Total value</th>'
-        f'</tr></thead><tbody>{i_rows}</tbody></table></div></div>'
-        '<p class="project-note">Note: The projects above represent a selection of works completed and undertaken by Leaf Infra (formerly SS Constructions) in association with reputed clients. Contact the team for verified references.</p>'
+        '<p>Preview the first 3 entries in each category. Combined listed value: <strong>₹30.06 Cr</strong>.</p></div>'
+        f'{b_table}{i_table}'
+        '<p class="project-note">Note: The projects above represent a selection of works completed and undertaken by Leaf Infra (formerly SS Constructions) in association with reputed clients. Contact the team for the complete list and verified references.</p>'
         '</div></section>'
     )
 
