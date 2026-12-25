@@ -41,3 +41,30 @@ document.querySelectorAll('[data-detail]').forEach(button=>button.addEventListen
 const preference = document.getElementById('d-preference');
 const concept = new URLSearchParams(location.search).get('concept');
 if(preference && concept && [...preference.options].some(option=>option.value===concept))preference.value=concept;
+
+// Animated counting numbers for the homepage stats bar.
+const counters = [...document.querySelectorAll('[data-count-to]')];
+if (counters.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+  const animateCount = el => {
+    const target = Number(el.dataset.countTo || 0);
+    const suffix = el.dataset.countSuffix || '';
+    const duration = 1200;
+    const start = performance.now();
+    const tick = now => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(target * eased);
+      el.textContent = value.toLocaleString('en-IN') + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString('en-IN') + suffix;
+    };
+    requestAnimationFrame(tick);
+  };
+  const countObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCount(entry.target);
+      countObserver.unobserve(entry.target);
+    }
+  }), { threshold: 0.25 });
+  counters.forEach(el => countObserver.observe(el));
+}
