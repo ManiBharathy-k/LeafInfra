@@ -403,3 +403,43 @@ header{background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(165%
 .client-badge.has-logo{display:flex;align-items:center;gap:14px}
 .client-logo{width:52px;height:52px;object-fit:contain;flex:0 0 52px;border-radius:8px;background:#fff;padding:3px}
 .client-badge-text{min-width:0}
+
+/* === 3D Movable Animated Icons ("What Leaf Infra Does") === */
+.scope-grid{border-radius:20px;overflow:hidden;box-shadow:0 16px 44px rgba(16,35,63,.08);border:1px solid rgba(8,100,187,.14)}
+.scope-grid article{perspective:900px;transition:background .3s ease,transform .3s ease}
+.scope-grid article:hover{background:linear-gradient(180deg,#f5faff 0%,#fff 100%)}
+.icon-3d-stage{width:84px;height:84px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border-radius:22px;background:linear-gradient(145deg,#eff6ff 0%,#dbeafe 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 12px 24px rgba(8,100,187,.14);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease}
+.icon-3d{width:64px;height:64px;display:block;filter:drop-shadow(0 8px 10px rgba(16,35,63,.16));animation:leaf-float-3d 4.2s ease-in-out infinite;transform-style:preserve-3d}
+.icon-3d-frame{animation-delay:.4s}
+.icon-3d-connect{animation:leaf-orbit-3d 6s linear infinite}
+.icon-3d-complete{animation-delay:.8s}
+.scope-grid article:hover .icon-3d-stage{transform:translateY(-8px) rotateY(16deg) rotateX(10deg) scale(1.06);box-shadow:inset 0 2px 0 #fff,0 20px 36px rgba(8,100,187,.24)}
+.scope-symbol-label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.16em;color:var(--rust);margin-bottom:10px}
+@keyframes leaf-float-3d{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(6deg)}50%{transform:translateY(-7px) rotateY(12deg) rotateX(-6deg)}}
+@keyframes leaf-orbit-3d{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.05)}100%{transform:rotate(360deg) scale(1)}}
+
+/* === Modern Glossy Thank-You Page === */
+.thanks-hero{padding:44px 0 36px;background:radial-gradient(circle at 82% 22%,rgba(8,100,187,.09),transparent 46%),linear-gradient(180deg,#f5f9ff 0%,#fff 100%)}
+.thanks-grid{gap:48px}
+.thanks-check{width:54px;height:54px;border:0;background:linear-gradient(145deg,#1a82e8,#0864bb);color:#fff;font-size:24px;box-shadow:0 12px 26px rgba(8,100,187,.28);animation:leaf-lock-pulse 2.6s ease-in-out infinite}
+.thanks-copy h1{font-size:clamp(2.5rem,4.4vw,4rem);letter-spacing:-.04em}
+.thanks-copy>p{font-size:1.06rem;line-height:1.7}
+.receipt{border-radius:16px;border:1px solid rgba(8,100,187,.16);border-left:4px solid #0864bb;box-shadow:0 10px 26px rgba(16,35,63,.06);padding:20px 22px}
+.receipt code{font-size:.95rem;font-weight:700}
+.thanks-photo{min-height:460px;border-radius:22px;box-shadow:0 24px 55px rgba(16,35,63,.16);border:1px solid rgba(8,100,187,.12)}
+.thanks-photo>img{border-radius:22px}
+.thanks-steps article{background:#fff;border:1px solid rgba(8,100,187,.14);border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(16,35,63,.05);transition:transform .28s ease,box-shadow .28s ease}
+.thanks-steps article:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,35,63,.1)}
+.thanks-steps h2{font-size:1.28rem}
+.thanks-steps p{font-size:.98rem}
+.thanks-projects figure{border-radius:18px;overflow:hidden;border:1px solid rgba(8,100,187,.14);box-shadow:0 12px 30px rgba(16,35,63,.07);transition:transform .3s ease,box-shadow .3s ease}
+.thanks-projects figure:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,35,63,.12)}
+
+/* === Advanced smooth transitions & solid typography === */
+.section-head h2,.client-hero-copy h1,.page-hero h1{text-rendering:optimizeLegibility}
+.client-hero-copy h1 em{background:linear-gradient(90deg,#0864bb,#1f8df2,#0864bb);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:leaf-shimmer 5s linear infinite}
+@keyframes leaf-shimmer{to{background-position:200% center}}
+@media(prefers-reduced-motion:reduce){
+  .icon-3d,.icon-3d-connect,.client-hero-copy h1 em,.thanks-check{animation:none!important}
+  .scope-grid article:hover .icon-3d-stage{transform:none}
+}
