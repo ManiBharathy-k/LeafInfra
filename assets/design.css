@@ -486,4 +486,4 @@ header{background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(165%
 
 /* === Bolder, darker hero headline: "Your land. Your vision." === */
 .client-hero-copy h1{color:#051120!important;font-weight:900!important;letter-spacing:-.048em!important;line-height:1.01!important}
-.client-hero-copy h1 em{font-weight:800!important;background:linear-gradient(90deg,#054a91,#0b76e0,#054a91)!important;background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:leaf-shimmer 5s linear infinite}
+.client-hero-copy h1 em{font-weight:800!important;color:#0864bb!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
