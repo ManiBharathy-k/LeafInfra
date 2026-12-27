@@ -487,3 +487,66 @@ header{background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(165%
 /* === Bolder, darker hero headline: "Your land. Your vision." === */
 .client-hero-copy h1{color:#051120!important;font-weight:900!important;letter-spacing:-.048em!important;line-height:1.01!important}
 .client-hero-copy h1 em{font-weight:800!important;color:#0864bb!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
+
+/* === Brand social icons (WhatsApp, YouTube, LinkedIn, Instagram) === */
+.brand-ic{display:block;flex:0 0 auto}
+.wa-btn{gap:10px;color:#0f8a48!important;border-color:#9adbb7!important;background:linear-gradient(180deg,#f5fff9 0%,#e9fbf1 100%)!important}
+.wa-btn:hover{background:#dcf7e8!important;border-color:#15a358!important}
+.social-btn{gap:8px;padding:10px 16px}
+.social-btn.social-yt .brand-ic{color:#e62117}
+.social-btn.social-li .brand-ic{color:#0a66c2}
+.social-btn.social-ig .brand-ic{color:#d62976}
+.social-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,35,63,.1)}
+.footer-social{gap:10px}
+.social-ic-link{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid rgba(8,100,187,.16);box-shadow:0 4px 12px rgba(16,35,63,.06);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.social-ic-link.social-yt{color:#e62117}
+.social-ic-link.social-li{color:#0a66c2}
+.social-ic-link.social-ig{color:#d62976}
+.social-ic-link.social-wa{color:#15a358}
+.social-ic-link:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,35,63,.12);border-color:#0864bb;text-decoration:none}
+
+/* === Mobile floating frosted-glass bottom dock (replaces top hamburger & Call/Discuss bar) === */
+.mobile-dock{display:none}
+@media(max-width:800px){
+  .menu-toggle{display:none!important}
+  .mobile-bar{display:none!important}
+  .footer{padding-bottom:108px}
+  .mobile-dock{
+    position:fixed;
+    left:12px;
+    right:12px;
+    bottom:max(12px,env(safe-area-inset-bottom));
+    z-index:40;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:4px;
+    padding:7px;
+    border-radius:999px;
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 12px 34px rgba(16,35,63,.16),inset 0 1px 0 rgba(255,255,255,.95)
+  }
+  .mobile-dock a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    padding:8px 4px;
+    border-radius:999px;
+    color:#425870;
+    font-size:.66rem;
+    font-weight:700;
+    letter-spacing:.01em;
+    text-decoration:none;
+    transition:background .22s ease,color .22s ease,transform .2s ease
+  }
+  .mobile-dock a:active{transform:scale(.94)}
+  .mobile-dock a[aria-current=page]{
+    background:linear-gradient(145deg,#1a82e8 0%,#0864bb 100%);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(8,100,187,.32)
+  }
+}
