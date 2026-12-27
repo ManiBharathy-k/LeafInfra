@@ -497,13 +497,14 @@ header{background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(165%
 .social-btn.social-li .brand-ic{color:#0a66c2}
 .social-btn.social-ig .brand-ic{color:#d62976}
 .social-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,35,63,.1)}
-.footer-social{gap:10px}
-.social-ic-link{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid rgba(8,100,187,.16);box-shadow:0 4px 12px rgba(16,35,63,.06);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.social-ic-link.social-yt{color:#e62117}
-.social-ic-link.social-li{color:#0a66c2}
-.social-ic-link.social-ig{color:#d62976}
-.social-ic-link.social-wa{color:#15a358}
-.social-ic-link:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,35,63,.12);border-color:#0864bb;text-decoration:none}
+.footer-social{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.footer-social a.social-ic-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:42px;height:42px;padding:0!important;margin:0!important;line-height:0!important;border-radius:50%;background:#fff;border:1px solid rgba(8,100,187,.16);box-shadow:0 4px 12px rgba(16,35,63,.06);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.footer-social a.social-ic-link svg{display:block;width:19px;height:19px;margin:0}
+.footer-social a.social-ic-link.social-yt{color:#e62117}
+.footer-social a.social-ic-link.social-li{color:#0a66c2}
+.footer-social a.social-ic-link.social-ig{color:#d62976}
+.footer-social a.social-ic-link.social-wa{color:#15a358}
+.footer-social a.social-ic-link:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,35,63,.12);border-color:#0864bb;text-decoration:none}
 
 /* === Mobile floating frosted-glass bottom dock (replaces top hamburger & Call/Discuss bar) === */
 .mobile-dock{display:none}
