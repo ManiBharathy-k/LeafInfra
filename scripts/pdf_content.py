@@ -259,7 +259,7 @@ def why_choose_section(section_id="why-choose"):
     return (
         f'<section class="section soft" id="{section_id}"><div class="wrap">'
         '<div class="section-head"><div><span class="eyebrow">Why choose Leaf Infra</span>'
-        '<h2>Experience you can<br>build with confidence.</h2></div>'
+        '<h2>Build with confidence.</h2></div>'
         '<p>A track record of institutional and residential execution backed by leadership that has delivered benchmark projects.</p></div>'
         f'<div class="why-grid">{cards}</div></div></section>'
     )
