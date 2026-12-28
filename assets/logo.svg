@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 50" width="212" height="50" role="img" aria-label="Leaf Infra">
+  <text x="2" y="36" fill="#0b1220" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">LEAF</text>
+  <path d="M97 9 L204 9 Q209 9 207 14 L196 38 Q194 42 189 42 L82 42 Q77 42 79 37 L90 13 Q92 9 97 9 Z" fill="#0864bb"/>
+  <text x="143" y="34" text-anchor="middle" fill="#ffffff" font-family="Manrope, Arial, Helvetica, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.3">Infra</text>
+</svg>
